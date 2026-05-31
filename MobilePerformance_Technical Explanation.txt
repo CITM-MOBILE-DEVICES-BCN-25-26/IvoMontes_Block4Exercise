@@ -1,11 +1,19 @@
 1. Tools I used and for what
 
-- Unity Profiler to detect CPU spikes, track the Garbage Collector, and identify high cost method calls.
-- Didn't need Frame Debugger
+- Unity Profiler to detect CPU spikes, track Garbage Collector, and see high cost method calls.
 
 2. CPU or GPU BOUND?
 
+CPU Bound: 
 
+- Update() and log in every cube.
+- FindObjectsByType called in the Start() method of every cube
+
+GPU Bound:
+
+- 2 Cameras in the scene.
+- 1 only canvas for dynamic and static elements that has to render all the UI each frame. 
+- Disabled GPU instancing in the material
 
 3. Comparison before and after and Optimizations Made and why they are better
 
