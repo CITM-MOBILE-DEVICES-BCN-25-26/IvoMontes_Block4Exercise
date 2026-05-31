@@ -1,0 +1,27 @@
+1. Tools I used and for what
+
+- Unity Profiler to detect CPU spikes, track the Garbage Collector, and identify high cost method calls.
+- Didn't need Frame Debugger
+
+2. CPU or GPU BOUND?
+
+
+
+3. Comparison before and after and Optimizations Made and why they are better
+
+Before:
+
+- FindObjectsByType was called in the Start() method of every cube. While not in Update, this creates an initialization spike.
+- Every cube ran its own Update() and instantly logging it to the console throw a Debug.LogWaring
+- String interpolation created a lot of garbage collector Allocation per frame
+- Each cube spawned generated its own Draw call, because GPU instancing was disabled on the material.
+- Static elements shared the same canvas with the Dynamic one, and every time the timertext was modified, forced every frame to refresh tall the canvas.
+- The scene had two cameras, one useless.
+
+After optimizing:
+
+- Now the Log Manager and the Stringbuilder are centralizad, I removed individual Update() from the cubes and created a manager with a stringbuilder that has all logs in a single string.
+- With the stringbuilder I used SetText(StringBuilder) and Appendformat to update the UI.
+- Also enabled GPU Instancing on the only material for all the cubes.
+- And finally, divided the UI in 2 canvas, Dynamic and static.
+- Removed one of the two cameras.
